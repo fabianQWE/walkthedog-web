@@ -1,0 +1,25 @@
+{% extends 'movies/fragments/base.html' %}
+{% block main-content %}
+    <div class="row">
+        <div class="col s8 offset-s2">
+            <div class="card">
+                <div class="card-image">
+                    <img src="{{ movie.image.url }}" height="380px" style="object-fit: cover;">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Ficha de Auditoría: {{ movie.name }}</span>
+                    <p><b>Fecha de Validación Documental:</b> {{ movie.release_date }}</p>
+                    <p><b>Zona / Comuna Asignada:</b> {{ movie.category }}</p>
+                    <p><b>RUT, Antecedentes y Estado:</b> {{ movie.description }}</p>
+                    <p><b>Fecha de Registro en Sistema:</b> {{ movie.created }}</p>
+                    <p><b>Última Auditoría:</b> {{ movie.updated }}</p>
+                </div>
+                <div class="card-action">
+                    <a href="{{ movie.get_edit_url }}" class="teal-text">Editar / Actualizar Estado</a>
+                    <a href="{{ movie.get_delete_url }}" class="red-text">Eliminar Registro</a>
+                    <a href="{% url 'movies:home' %}" class="grey-text">Volver al Listado</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

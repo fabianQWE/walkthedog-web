@@ -1,0 +1,50 @@
+{% extends 'movies/fragments/base.html' %}
+{% block main-content %}
+    <div class="row">
+        <div class="col s12">
+            <h5>Gestión y Verificación de Paseadores (CRUD)</h5>
+            <a class="waves-effect waves-light btn right teal darken-2" href="{% url 'movies:movies-create' %}">
+                <i class="material-icons left">person_add</i>Registrar Paseador
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col s12">
+            {% if not movies %}
+                <div class="card-panel orange darken-2">
+                    <span class="white-text">No hay paseadores registrados en el sistema actualmente.</span>
+                </div>
+            {% else %}
+                <table class="striped centered responsive-table">
+                    <thead>
+                    <tr>
+                        <th width="20%">Paseador</th>
+                        <th>RUT, Antecedentes y Estado</th>
+                        <th>Zona Asignada</th>
+                        <th>Fecha Validación</th>
+                        <th width="20%">Acciones CRUD</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for movie in movies %}
+                        <tr>
+                            <td><b>{{ movie.name }}</b></td>
+                            <td>{{ movie.description | truncatechars:100 }}</td>
+                            <td>{{ movie.category }}</td>
+                            <td>{{ movie.release_date }}</td>
+                            <td>
+                                <a class="btn-floating btn-small waves-effect waves-light amber darken-2"
+                                   href="{{ movie.get_edit_url }}" title="Editar"><i class="material-icons">edit</i></a>
+                                <a class="btn-floating btn-small waves-effect waves-light red darken-2"
+                                   href="{{ movie.get_delete_url }}" title="Eliminar"><i class="material-icons">delete</i></a>
+                                <a class="btn-floating btn-small waves-effect waves-light teal"
+                                   href="{{ movie.get_detail_url }}" title="Ver Respaldo"><i class="material-icons">visibility</i></a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
